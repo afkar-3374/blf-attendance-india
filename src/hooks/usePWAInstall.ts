@@ -10,11 +10,16 @@ export function usePWAInstall() {
   const [isInstalled, setIsInstalled] = useState(false);
 
   useEffect(() => {
-    // Check if app is running in standalone mode (already installed)
-    const isStandalone = window.matchMedia('(display-mode: standalone)').matches ||
-      (window.navigator as any).standalone === true;
-    
-    setIsInstalled(isStandalone);
+    try {
+      // Safe check for standalone mode on all mobile browsers & webviews
+      const isStandalone = Boolean(
+        (window.matchMedia && window.matchMedia('(display-mode: standalone)')?.matches) ||
+        (window.navigator as any)?.standalone === true
+      );
+      setIsInstalled(isStandalone);
+    } catch {
+      setIsInstalled(false);
+    }
 
     const handleBeforeInstallPrompt = (e: Event) => {
       e.preventDefault();
@@ -37,10 +42,14 @@ export function usePWAInstall() {
 
   const installPWA = async () => {
     if (!deferredPrompt) return;
-    await deferredPrompt.prompt();
-    const { outcome } = await deferredPrompt.userChoice;
-    if (outcome === 'accepted') {
-      setIsInstalled(true);
+    try {
+      await deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === 'accepted') {
+        setIsInstalled(true);
+      }
+    } catch (e) {
+      console.warn('PWA install error:', e);
     }
     setDeferredPrompt(null);
   };

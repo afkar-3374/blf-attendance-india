@@ -1,4 +1,4 @@
-const CACHE_NAME = 'blf-attendance-v2';
+const CACHE_NAME = 'blf-attendance-v3';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
@@ -13,7 +13,9 @@ const STATIC_ASSETS = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(STATIC_ASSETS);
+      return Promise.allSettled(
+        STATIC_ASSETS.map(asset => cache.add(asset).catch(err => console.warn('SW asset add warning:', asset, err)))
+      );
     })
   );
   self.skipWaiting();
@@ -39,7 +41,7 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(event.request.url);
 
-  // Ignore cross-origin API calls like Nominatim or Supabase for offline caching fallback
+  // Skip caching cross-origin APIs like Nominatim or Supabase
   if (url.origin !== location.origin) {
     return;
   }
@@ -47,7 +49,6 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(
     caches.match(event.request).then((cachedResponse) => {
       if (cachedResponse) {
-        // Return cached asset immediately, update in background
         fetch(event.request).then((networkResponse) => {
           if (networkResponse && networkResponse.status === 200) {
             caches.open(CACHE_NAME).then((cache) => cache.put(event.request, networkResponse));
@@ -63,7 +64,6 @@ self.addEventListener('fetch', (event) => {
         }
         return networkResponse;
       }).catch(() => {
-        // Fallback to index.html for navigation requests
         if (event.request.mode === 'navigate') {
           return caches.match('/index.html');
         }
