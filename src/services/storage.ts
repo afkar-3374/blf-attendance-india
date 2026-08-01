@@ -1,72 +1,30 @@
 import type { User, AttendanceRecord, AdminStats, AttendanceFilterOptions } from '../types/attendance';
 import { getSupabaseClient } from './supabase';
 
-const USERS_STORAGE_KEY = 'blf_attendance_users_v4';
-const ATTENDANCE_STORAGE_KEY = 'blf_attendance_records_v4';
+const USERS_STORAGE_KEY = 'blf_attendance_users_v5';
+const ATTENDANCE_STORAGE_KEY = 'blf_attendance_records_v5';
 
-// Pre-seeded Foundation Staff Directory
-const DEFAULT_SEED_USERS: User[] = [
+// ONLY the single mandatory Admin Account (No fake presets)
+const INITIAL_ADMIN_ONLY: User[] = [
   {
     id: 'usr-admin',
     userId: 'BLF-ADMIN',
-    fullName: 'Dr. Sunita Sharma',
+    fullName: 'Executive Director (Admin)',
     phone: '+91 98765 43210',
     department: 'Management',
     designation: 'Executive Director',
-    address: 'Vasant Kunj, New Delhi',
+    address: 'Better Life Foundation Head Office',
     dateJoined: '2023-01-01',
     status: 'Active',
     role: 'admin',
-    profilePhoto: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=300&q=80',
+    profilePhoto: '',
     createdAt: '2023-01-01T00:00:00.000Z'
-  },
-  {
-    id: 'usr-101',
-    userId: 'BLF101',
-    fullName: 'Rajesh Sharma',
-    phone: '+91 98123 45678',
-    department: 'Rural Development',
-    designation: 'Senior Field Officer',
-    address: 'Sector 62, Noida, UP',
-    dateJoined: '2023-03-15',
-    status: 'Active',
-    role: 'user',
-    profilePhoto: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80',
-    createdAt: '2023-03-15T00:00:00.000Z'
-  },
-  {
-    id: 'usr-102',
-    userId: 'BLF102',
-    fullName: 'Ananya Verma',
-    phone: '+91 98987 65432',
-    department: 'Women Empowerment',
-    designation: 'Program Coordinator',
-    address: 'Saket, New Delhi',
-    dateJoined: '2023-06-01',
-    status: 'Active',
-    role: 'user',
-    profilePhoto: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80',
-    createdAt: '2023-06-01T00:00:00.000Z'
-  },
-  {
-    id: 'usr-103',
-    userId: 'BLF103',
-    fullName: 'Vikram Patel',
-    phone: '+91 97111 22334',
-    department: 'Healthcare',
-    designation: 'Medical Field Inspector',
-    address: 'Gurugram, Haryana',
-    dateJoined: '2023-09-10',
-    status: 'Active',
-    role: 'user',
-    profilePhoto: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=80',
-    createdAt: '2023-09-10T00:00:00.000Z'
   }
 ];
 
 function initializeLocalBackup(): void {
   if (!localStorage.getItem(USERS_STORAGE_KEY)) {
-    localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(DEFAULT_SEED_USERS));
+    localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(INITIAL_ADMIN_ONLY));
   }
   if (!localStorage.getItem(ATTENDANCE_STORAGE_KEY)) {
     localStorage.setItem(ATTENDANCE_STORAGE_KEY, JSON.stringify([]));
@@ -76,7 +34,7 @@ function initializeLocalBackup(): void {
 // User Row Mappers
 function mapUserFromDb(row: any): User {
   return {
-    id: String(row.id),
+    id: String(row.id || `usr-${Date.now()}`),
     userId: String(row.user_id || row.userId || '').toUpperCase(),
     fullName: String(row.full_name || row.fullName || ''),
     phone: String(row.phone || ''),
@@ -84,8 +42,8 @@ function mapUserFromDb(row: any): User {
     designation: String(row.designation || 'Staff'),
     address: String(row.address || ''),
     dateJoined: String(row.date_joined || row.dateJoined || new Date().toISOString().split('T')[0]),
-    status: (row.status === 'Inactive' ? 'Inactive' : 'Active'),
-    role: (row.role === 'admin' ? 'admin' : 'user'),
+    status: row.status === 'Inactive' ? 'Inactive' : 'Active',
+    role: row.role === 'admin' ? 'admin' : 'user',
     profilePhoto: String(row.profile_photo || row.profilePhoto || ''),
     createdAt: String(row.created_at || row.createdAt || new Date().toISOString())
   };
@@ -193,7 +151,7 @@ export async function getUsers(): Promise<User[]> {
   let localUsers: User[] = JSON.parse(localStorage.getItem(USERS_STORAGE_KEY) || '[]');
 
   if (localUsers.length === 0) {
-    localUsers = DEFAULT_SEED_USERS;
+    localUsers = INITIAL_ADMIN_ONLY;
     localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(localUsers));
   }
 
@@ -203,8 +161,6 @@ export async function getUsers(): Promise<User[]> {
       const { data, error } = await client.from('users').select('*').order('user_id');
       if (!error && data && data.length > 0) {
         const remoteUsers = data.map(mapUserFromDb);
-        
-        // Merge remote with local seed users if missing
         const mergedMap = new Map<string, User>();
         localUsers.forEach(u => mergedMap.set(u.userId.toUpperCase(), u));
         remoteUsers.forEach(u => mergedMap.set(u.userId.toUpperCase(), u));
@@ -214,7 +170,7 @@ export async function getUsers(): Promise<User[]> {
         return merged;
       }
     } catch (e) {
-      console.warn('Supabase getUsers exception, using local store:', e);
+      console.warn('Supabase getUsers bypassed:', e);
     }
   }
 
@@ -225,6 +181,10 @@ export async function getUserById(userId: string): Promise<User | null> {
   const trimmed = userId.trim().toUpperCase();
   const users = await getUsers();
   const localMatch = users.find(u => u.userId.toUpperCase() === trimmed);
+
+  if (localMatch) {
+    return localMatch;
+  }
 
   const client = getSupabaseClient();
   if (client) {
@@ -237,29 +197,23 @@ export async function getUserById(userId: string): Promise<User | null> {
 
       if (!error && data) {
         const remoteUser = mapUserFromDb(data);
-        // Sync local
-        const index = users.findIndex(u => u.userId.toUpperCase() === trimmed);
-        if (index >= 0) {
-          users[index] = remoteUser;
-        } else {
-          users.push(remoteUser);
-        }
+        users.push(remoteUser);
         localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(users));
         return remoteUser;
       }
     } catch {
-      // Fallback
+      // Fallback cleanly
     }
   }
 
-  return localMatch || null;
+  return null;
 }
 
 export async function createUser(userData: Omit<User, 'id' | 'createdAt'>): Promise<User> {
   const trimmedUserId = userData.userId.trim().toUpperCase();
   const existing = await getUserById(trimmedUserId);
   if (existing) {
-    throw new Error(`User ID '${trimmedUserId}' is already registered. Please choose a unique ID.`);
+    throw new Error(`User ID '${trimmedUserId}' is already registered. Please enter a unique ID.`);
   }
 
   const newUser: User = {
@@ -269,17 +223,29 @@ export async function createUser(userData: Omit<User, 'id' | 'createdAt'>): Prom
     createdAt: new Date().toISOString()
   };
 
-  // Always save locally to ensure 100% data persistence
+  // Always save locally to ensure 100% registration success
   const localUsers = await getUsers();
   localUsers.push(newUser);
   localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(localUsers));
 
+  // Silent sync to Supabase without throwing uncaught errors to user UI
   const client = getSupabaseClient();
   if (client) {
     try {
-      const { data, error } = await client.from('users').insert([mapUserToDb(newUser)]).select().maybeSingle();
+      const { data, error } = await client
+        .from('users')
+        .insert([mapUserToDb(newUser)])
+        .select()
+        .maybeSingle();
+
       if (!error && data) {
-        return mapUserFromDb(data);
+        const synced = mapUserFromDb(data);
+        const idx = localUsers.findIndex(u => u.userId.toUpperCase() === trimmedUserId);
+        if (idx >= 0) {
+          localUsers[idx] = synced;
+          localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(localUsers));
+        }
+        return synced;
       }
       if (error) {
         console.warn('Supabase createUser warning:', error.message);
@@ -356,8 +322,6 @@ export async function getAttendanceRecords(filterOptions?: AttendanceFilterOptio
 
       if (!error && data && data.length > 0) {
         const remoteRecords = data.map(mapAttendanceFromDb);
-        
-        // Merge remote with local
         const recordMap = new Map<string, AttendanceRecord>();
         records.forEach(r => recordMap.set(r.attendanceId, r));
         remoteRecords.forEach(r => recordMap.set(r.attendanceId, r));
