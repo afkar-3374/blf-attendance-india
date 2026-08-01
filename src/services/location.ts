@@ -6,6 +6,8 @@ export interface LocationResult {
   accuracyMeters: number;
 }
 
+const geocodeCache = new Map<string, string>();
+
 export function getCurrentLocationWithAccuracy(): Promise<LocationResult> {
   return new Promise((resolve) => {
     if (!navigator.geolocation) {
@@ -42,9 +44,9 @@ export function getCurrentLocationWithAccuracy(): Promise<LocationResult> {
         });
       },
       {
-        enableHighAccuracy: true, // Force satellite / high-precision hardware GPS
-        timeout: 15000,           // 15 sec max wait
-        maximumAge: 0             // Never use cached stale position
+        enableHighAccuracy: true,
+        timeout: 15000,
+        maximumAge: 0
       }
     );
   });
@@ -56,6 +58,11 @@ export async function getCurrentLocation(): Promise<{ gps: GpsLocation; address:
 }
 
 export async function reverseGeocode(lat: number, lon: number): Promise<string> {
+  const cacheKey = `${lat.toFixed(4)},${lon.toFixed(4)}`;
+  if (geocodeCache.has(cacheKey)) {
+    return geocodeCache.get(cacheKey)!;
+  }
+
   try {
     const response = await fetch(
       `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&zoom=18&addressdetails=1`,
@@ -70,12 +77,16 @@ export async function reverseGeocode(lat: number, lon: number): Promise<string> 
     if (response.ok) {
       const data = await response.json();
       if (data && data.display_name) {
-        return data.display_name;
+        const address = data.display_name;
+        geocodeCache.set(cacheKey, address);
+        return address;
       }
     }
   } catch (e) {
     console.warn('Reverse geocoding error:', e);
   }
 
-  return `Lat: ${lat.toFixed(5)}, Lon: ${lon.toFixed(5)} (Coordinates Recorded)`;
+  const fallbackAddress = `Lat: ${lat.toFixed(5)}, Lon: ${lon.toFixed(5)} (Coordinates Recorded)`;
+  geocodeCache.set(cacheKey, fallbackAddress);
+  return fallbackAddress;
 }
