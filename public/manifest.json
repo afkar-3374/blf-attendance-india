@@ -1,0 +1,22 @@
+{
+  "short_name": "BLF Attendance",
+  "name": "Better Life Foundation India - Attendance Management System",
+  "description": "Attendance & Field Tracking Portal for Better Life Foundation India",
+  "icons": [
+    {
+      "src": "pwa-192x192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "pwa-512x512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#e6f4ea",
+  "theme_color": "#3b82f6",
+  "display": "standalone",
+  "orientation": "portrait"
+}
