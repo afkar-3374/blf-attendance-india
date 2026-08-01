@@ -3,7 +3,7 @@ import { useAuth } from '../../context/AuthContext';
 import { RegisterModal } from './RegisterModal';
 import { SupabaseConfigModal } from '../common/SupabaseConfigModal';
 import { isSupabaseConnected } from '../../services/supabase';
-import { UserCheck, UserPlus, Database, AlertCircle, Calendar, ArrowUpRight, HeartHandshake, Sparkles, Award, Code, Users } from 'lucide-react';
+import { UserCheck, UserPlus, Database, AlertCircle, Calendar, ArrowUpRight, HeartHandshake, Sparkles, Award, Code, Users, ExternalLink } from 'lucide-react';
 
 export const LoginForm: React.FC = () => {
   const [userIdInput, setUserIdInput] = useState('');
@@ -211,10 +211,17 @@ export const LoginForm: React.FC = () => {
               <Users className="w-3.5 h-3.5 text-[#3b82f6]" />
               <span>MANAGER: AKSHAYA</span>
             </div>
-            <div className="bg-white border-[2px] border-black px-3 py-1.5 rounded-lg shadow-[2px_2px_0px_0px_#000] flex items-center gap-1.5">
+            
+            <a
+              href="https://afkar-3374.github.io/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-white border-[2px] border-black px-3 py-1.5 rounded-lg shadow-[2px_2px_0px_0px_#000] flex items-center gap-1.5 hover:bg-slate-100 transition-colors text-black"
+            >
               <Code className="w-3.5 h-3.5 text-emerald-600" />
-              <span>CREATOR: MHAMMED AFKAR M A</span>
-            </div>
+              <span>MADE BY: MOHAMMED AFKAR M A</span>
+              <ExternalLink className="w-3 h-3 text-slate-500" />
+            </a>
           </div>
         </div>
       </div>
@@ -254,11 +261,13 @@ export const LoginForm: React.FC = () => {
             FB
           </a>
           <a
-            href="#linkedin"
+            href="https://afkar-3374.github.io/"
+            target="_blank"
+            rel="noopener noreferrer"
             className="w-12 h-12 rounded-xl bg-sky-600 border-[2.5px] border-black text-white flex items-center justify-center shadow-[3px_3px_0px_0px_#000] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[5px_5px_0px_0px_#000] transition-all font-black text-xs"
-            title="LinkedIn"
+            title="GitHub / Website"
           >
-            IN
+            GH
           </a>
           <a
             href="#youtube"

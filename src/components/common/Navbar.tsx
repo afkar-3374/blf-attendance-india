@@ -4,7 +4,7 @@ import { useTheme } from '../../context/ThemeContext';
 import { isSupabaseConnected } from '../../services/supabase';
 import { SupabaseConfigModal } from './SupabaseConfigModal';
 import { QrCodeModal } from './QrCodeModal';
-import { Shield, Sun, Moon, LogOut, HeartHandshake, User as UserIcon, Database, Star, QrCode } from 'lucide-react';
+import { Shield, Sun, Moon, LogOut, HeartHandshake, User as UserIcon, Database, Star, Share2 } from 'lucide-react';
 
 interface NavbarProps {
   currentTab: 'dashboard' | 'admin';
@@ -33,7 +33,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, setCurrentTab }) => 
             PROGRAM MANAGER : AKSHAYA <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
           </span>
           <span>★</span>
-          <span className="uppercase text-teal-300">PAGE MADE BY MHAMMED AFKAR M A</span>
+          <span className="uppercase text-teal-300">PAGE MADE BY MOHAMMED AFKAR M A</span>
           <span>★</span>
           <span className="uppercase text-amber-300">TEAM ELECTROSPARKZZ</span>
           <span>★</span>
@@ -43,7 +43,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, setCurrentTab }) => 
             PROGRAM MANAGER : AKSHAYA <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
           </span>
           <span>★</span>
-          <span className="uppercase text-teal-300">PAGE MADE BY MHAMMED AFKAR M A</span>
+          <span className="uppercase text-teal-300">PAGE MADE BY MOHAMMED AFKAR M A</span>
           <span>★</span>
           <span className="uppercase text-amber-300">TEAM ELECTROSPARKZZ</span>
         </div>
@@ -74,14 +74,14 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, setCurrentTab }) => 
         {/* Right Actions */}
         <div className="flex items-center gap-2.5">
           
-          {/* QR Code Scan Button */}
+          {/* Share & QR Code Button */}
           <button
             onClick={() => setIsQrModalOpen(true)}
             className="neo-pill-btn py-1.5 px-3 text-[10px] bg-white text-black"
-            title="Scan QR code on mobile phone"
+            title="Share Page & Scan QR Code"
           >
-            <QrCode className="w-3.5 h-3.5 text-[#3b82f6]" />
-            <span>QR CODE</span>
+            <Share2 className="w-3.5 h-3.5 text-[#3b82f6]" />
+            <span>SHARE & QR</span>
           </button>
 
           {/* Supabase Status Button */}
