@@ -13,6 +13,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, setCurrentTab }) => 
   const { user, logout } = useAuth();
   const { theme, toggleTheme } = useTheme();
   const [isQrModalOpen, setIsQrModalOpen] = useState(false);
+  const [logoError, setLogoError] = useState(false);
 
   return (
     <header className="sticky top-0 z-40 w-full bg-white dark:bg-slate-900 border-b-[3px] border-black">
@@ -41,13 +42,22 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, setCurrentTab }) => 
       {/* Main Navbar Bar */}
       <div className="max-w-7xl mx-auto px-3 sm:px-8 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2">
         
-        {/* Brand Circular Badge Logo */}
+        {/* Official Brand Logo */}
         <div className="flex items-center gap-2.5">
           <div className="relative">
-            <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full border-[2px] sm:border-[2.5px] border-black bg-white p-0.5 sm:p-1 shadow-[2px_2px_0px_0px_#000] sm:shadow-[3px_3px_0px_0px_#000] flex items-center justify-center">
-              <div className="w-full h-full rounded-full border border-dashed border-slate-400 flex items-center justify-center text-teal-600 font-black text-xs text-center leading-none">
-                <HeartHandshake className="w-5 h-5 sm:w-6 sm:h-6 text-teal-600" />
-              </div>
+            <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full border-[2px] sm:border-[2.5px] border-black bg-white p-0.5 sm:p-1 shadow-[2px_2px_0px_0px_#000] sm:shadow-[3px_3px_0px_0px_#000] flex items-center justify-center overflow-hidden">
+              {!logoError ? (
+                <img
+                  src="/logo.png"
+                  alt="Better Life Foundation India Logo"
+                  className="w-full h-full object-contain"
+                  onError={() => setLogoError(true)}
+                />
+              ) : (
+                <div className="w-full h-full rounded-full border border-dashed border-slate-400 flex items-center justify-center text-teal-600 font-black text-xs text-center leading-none">
+                  <HeartHandshake className="w-5 h-5 sm:w-6 sm:h-6 text-teal-600" />
+                </div>
+              )}
             </div>
           </div>
           <div>

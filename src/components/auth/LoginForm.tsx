@@ -9,6 +9,7 @@ export const LoginForm: React.FC = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   
   const [isRegisterOpen, setIsRegisterOpen] = useState(false);
+  const [logoError, setLogoError] = useState(false);
 
   const { login } = useAuth();
 
@@ -139,8 +140,17 @@ export const LoginForm: React.FC = () => {
           
           <div className="space-y-3 sm:space-y-4">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border-[2px] border-black bg-white p-1 flex items-center justify-center">
-                <HeartHandshake className="w-4 h-4 sm:w-5 sm:h-5 text-teal-600" />
+              <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full border-[2px] border-black bg-white p-1 flex items-center justify-center overflow-hidden">
+                {!logoError ? (
+                  <img
+                    src="/logo.png"
+                    alt="Better Life Foundation Logo"
+                    className="w-full h-full object-contain"
+                    onError={() => setLogoError(true)}
+                  />
+                ) : (
+                  <HeartHandshake className="w-5 h-5 text-teal-600" />
+                )}
               </div>
               <span className="text-[9px] sm:text-[10px] font-mono font-black uppercase tracking-widest text-slate-600">
                 BETTER LIFE FOUNDATION INDIA
