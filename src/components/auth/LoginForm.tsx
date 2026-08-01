@@ -1,9 +1,7 @@
 import React, { useState } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import { RegisterModal } from './RegisterModal';
-import { SupabaseConfigModal } from '../common/SupabaseConfigModal';
-import { isSupabaseConnected } from '../../services/supabase';
-import { UserCheck, UserPlus, Database, AlertCircle, Calendar, ArrowUpRight, HeartHandshake, Sparkles, Award, Code, Users, ExternalLink } from 'lucide-react';
+import { UserCheck, UserPlus, AlertCircle, Calendar, ArrowUpRight, HeartHandshake, Sparkles, Award, Code, Users, ExternalLink } from 'lucide-react';
 
 export const LoginForm: React.FC = () => {
   const [userIdInput, setUserIdInput] = useState('');
@@ -11,8 +9,6 @@ export const LoginForm: React.FC = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   
   const [isRegisterOpen, setIsRegisterOpen] = useState(false);
-  const [isSupabaseOpen, setIsSupabaseOpen] = useState(false);
-  const [dbConnected, setDbConnected] = useState(() => isSupabaseConnected());
 
   const { login } = useAuth();
 
@@ -34,47 +30,47 @@ export const LoginForm: React.FC = () => {
   };
 
   return (
-    <div className="max-w-4xl mx-auto space-y-8 py-4 px-2">
+    <div className="max-w-4xl mx-auto space-y-6 sm:space-y-8 py-2 sm:py-4 px-2 sm:px-4">
       
       {/* 1. Main Hero Banner */}
-      <div className="neo-box-blue p-6 sm:p-10 relative overflow-hidden">
-        <div className="space-y-4">
-          <div className="text-xs font-mono font-bold uppercase tracking-widest text-blue-100 flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-amber-300" />
+      <div className="neo-box-blue p-5 sm:p-10 relative overflow-hidden">
+        <div className="space-y-3 sm:space-y-4">
+          <div className="text-[10px] sm:text-xs font-mono font-bold uppercase tracking-widest text-blue-100 flex items-center gap-1.5 sm:gap-2">
+            <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-300" />
             OFFICIAL PLATFORM • BETTER LIFE FOUNDATION INDIA
           </div>
 
-          <div className="space-y-2">
-            <h2 className="text-3xl sm:text-5xl font-black italic tracking-tighter uppercase text-white leading-none">
+          <div className="space-y-1 sm:space-y-2">
+            <h2 className="text-2xl sm:text-5xl font-black italic tracking-tighter uppercase text-white leading-none">
               BETTER LIFE
             </h2>
             
-            <div className="inline-block transform -rotate-1 bg-white border-[3px] border-black px-4 py-1 shadow-[4px_4px_0px_0px_#000]">
-              <span className="text-2xl sm:text-4xl font-black italic tracking-tight text-black uppercase">
+            <div className="inline-block transform -rotate-1 bg-white border-[2.5px] sm:border-[3px] border-black px-3 sm:px-4 py-0.5 sm:py-1 shadow-[3px_3px_0px_0px_#000] sm:shadow-[4px_4px_0px_0px_#000]">
+              <span className="text-xl sm:text-4xl font-black italic tracking-tight text-black uppercase">
                 FOUNDATION
               </span>
             </div>
 
-            <h2 className="text-3xl sm:text-5xl font-black italic tracking-tighter uppercase text-white leading-none block">
+            <h2 className="text-2xl sm:text-5xl font-black italic tracking-tighter uppercase text-white leading-none block">
               INDIA
             </h2>
           </div>
 
-          <div className="flex items-center gap-2 pt-2 text-xs font-mono font-extrabold text-blue-100">
-            <span className="w-2.5 h-2.5 rounded-full bg-white animate-ping" />
+          <div className="flex items-center gap-2 pt-1 sm:pt-2 text-[10px] sm:text-xs font-mono font-extrabold text-blue-100">
+            <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-white animate-ping" />
             <span>● COMMUNITY PULSE • ACTIVE ATTENDANCE SYSTEM</span>
           </div>
         </div>
       </div>
 
       {/* 2. Login Form & Registration Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
         
         {/* Left: Login Box */}
-        <div className="neo-box p-6 sm:p-8 space-y-6 bg-white dark:bg-slate-900">
+        <div className="neo-box p-5 sm:p-8 space-y-5 sm:space-y-6 bg-white dark:bg-slate-900">
           <div className="space-y-1">
             <span className="text-[10px] font-mono font-black uppercase text-slate-500">SIGN IN PORTAL</span>
-            <h3 className="text-2xl font-black italic uppercase text-black dark:text-white">
+            <h3 className="text-xl sm:text-2xl font-black italic uppercase text-black dark:text-white">
               USER ID LOGIN
             </h3>
             <p className="text-xs font-bold text-slate-500">
@@ -89,7 +85,7 @@ export const LoginForm: React.FC = () => {
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="space-y-5">
+          <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
             <div>
               <label className="block text-xs font-black uppercase tracking-wider text-black dark:text-slate-300 mb-1.5">
                 USER ID <span className="text-rose-600">*</span>
@@ -103,7 +99,7 @@ export const LoginForm: React.FC = () => {
                   value={userIdInput}
                   onChange={(e) => setUserIdInput(e.target.value.toUpperCase())}
                   placeholder="e.g. BLF101, BLF102"
-                  className="w-full neo-input pl-10 uppercase font-mono font-black text-lg"
+                  className="w-full neo-input pl-10 uppercase font-mono font-black text-base sm:text-lg"
                   required
                 />
               </div>
@@ -112,7 +108,7 @@ export const LoginForm: React.FC = () => {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full neo-pill-btn neo-pill-primary py-3 text-sm tracking-wider flex items-center justify-center gap-2"
+              className="w-full neo-pill-btn neo-pill-primary py-3 text-xs sm:text-sm tracking-wider flex items-center justify-center gap-2"
             >
               {isSubmitting ? (
                 <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
@@ -125,7 +121,7 @@ export const LoginForm: React.FC = () => {
             </button>
           </form>
 
-          <div className="pt-4 border-t-[2px] border-black flex flex-col gap-2">
+          <div className="pt-3 sm:pt-4 border-t-[2px] border-black">
             <button
               type="button"
               onClick={() => setIsRegisterOpen(true)}
@@ -134,37 +130,28 @@ export const LoginForm: React.FC = () => {
               <UserPlus className="w-4 h-4" />
               <span>CREATE NEW USER ID ACCOUNT</span>
             </button>
-
-            <button
-              type="button"
-              onClick={() => setIsSupabaseOpen(true)}
-              className="text-[11px] font-mono font-bold text-slate-600 hover:underline text-center pt-1"
-            >
-              <Database className="w-3.5 h-3.5 inline mr-1" />
-              {dbConnected ? 'Supabase Live Connected' : 'Configure Supabase Database'}
-            </button>
           </div>
 
         </div>
 
         {/* Right: Upcoming Event Preview Card */}
-        <div className="neo-box-mint p-6 sm:p-8 flex flex-col justify-between space-y-6">
+        <div className="neo-box-mint p-5 sm:p-8 flex flex-col justify-between space-y-5 sm:space-y-6">
           
-          <div className="space-y-4">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full border-[2px] border-black bg-white p-1 flex items-center justify-center">
-                <HeartHandshake className="w-5 h-5 text-teal-600" />
+          <div className="space-y-3 sm:space-y-4">
+            <div className="flex items-center gap-2.5">
+              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border-[2px] border-black bg-white p-1 flex items-center justify-center">
+                <HeartHandshake className="w-4 h-4 sm:w-5 sm:h-5 text-teal-600" />
               </div>
-              <span className="text-[10px] font-mono font-black uppercase tracking-widest text-slate-600">
+              <span className="text-[9px] sm:text-[10px] font-mono font-black uppercase tracking-widest text-slate-600">
                 BETTER LIFE FOUNDATION INDIA
               </span>
             </div>
 
             <div className="space-y-1">
-              <h4 className="text-xl sm:text-2xl font-black uppercase text-black leading-tight">
+              <h4 className="text-lg sm:text-2xl font-black uppercase text-black leading-tight">
                 UPCOMING EVENT:
               </h4>
-              <h3 className="text-2xl sm:text-3xl font-black uppercase text-[#3b82f6] leading-none">
+              <h3 className="text-xl sm:text-3xl font-black uppercase text-[#3b82f6] leading-none">
                 HER HEALTH. HER STRENGTH
               </h3>
             </div>
@@ -178,7 +165,7 @@ export const LoginForm: React.FC = () => {
           <div>
             <button
               type="button"
-              className="neo-pill-btn bg-white text-black py-2 px-5 text-xs flex items-center gap-2"
+              className="neo-pill-btn bg-white text-black py-2 px-4 sm:px-5 text-xs flex items-center gap-2"
             >
               <span>READ MORE</span>
               <ArrowUpRight className="w-4 h-4" />
@@ -189,47 +176,47 @@ export const LoginForm: React.FC = () => {
 
       </div>
 
-      {/* 3. Team ElectroSparkzz & Credits Box */}
-      <div className="neo-box p-6 bg-amber-300 border-[3px] border-black text-black shadow-[6px_6px_0px_0px_#000] space-y-3">
+      {/* 3. Team ElectroSparkzz & Better Life Foundation Roles Box */}
+      <div className="neo-box p-5 sm:p-6 bg-amber-300 border-[3px] border-black text-black shadow-[4px_4px_0px_0px_#000] sm:shadow-[6px_6px_0px_0px_#000] space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-xl bg-black text-white flex items-center justify-center font-black">
-              <Award className="w-6 h-6 text-amber-300" />
+            <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-black text-white flex items-center justify-center font-black">
+              <Award className="w-5 h-5 sm:w-6 sm:h-6 text-amber-300" />
             </div>
             <div>
-              <span className="text-[10px] font-mono font-black uppercase tracking-widest block text-slate-800">
-                DEVELOPMENT CREDITS
+              <span className="text-[9px] sm:text-[10px] font-mono font-black uppercase tracking-widest block text-slate-800">
+                BETTER LIFE FOUNDATION INDIA
               </span>
-              <h4 className="text-xl font-black italic uppercase leading-tight text-black">
-                TEAM ELECTROSPARKZZ
+              <h4 className="text-lg sm:text-xl font-black italic uppercase leading-tight text-black">
+                PROGRAM MANAGEMENT & DEV CREDITS
               </h4>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 text-xs font-mono font-black">
-            <div className="bg-white border-[2px] border-black px-3 py-1.5 rounded-lg shadow-[2px_2px_0px_0px_#000] flex items-center gap-1.5">
-              <Users className="w-3.5 h-3.5 text-[#3b82f6]" />
-              <span>MANAGER: AKSHAYA</span>
+          <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 text-xs font-mono font-black">
+            <div className="bg-white border-[2px] border-black px-3 py-1.5 rounded-lg shadow-[2px_2px_0px_0px_#000] flex items-center gap-2">
+              <Users className="w-4 h-4 text-[#3b82f6]" />
+              <span>BLF PROGRAM MANAGER: AKSHAYA</span>
             </div>
             
             <a
               href="https://afkar-3374.github.io/"
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-white border-[2px] border-black px-3 py-1.5 rounded-lg shadow-[2px_2px_0px_0px_#000] flex items-center gap-1.5 hover:bg-slate-100 transition-colors text-black"
+              className="bg-white border-[2px] border-black px-3 py-1.5 rounded-lg shadow-[2px_2px_0px_0px_#000] flex items-center gap-2 hover:bg-slate-100 transition-colors text-black"
             >
-              <Code className="w-3.5 h-3.5 text-emerald-600" />
-              <span>MADE BY: MOHAMMED AFKAR M A</span>
-              <ExternalLink className="w-3 h-3 text-slate-500" />
+              <Code className="w-4 h-4 text-emerald-600" />
+              <span>DEV: MOHAMMED AFKAR M A (ELECTROSPARKZZ)</span>
+              <ExternalLink className="w-3.5 h-3.5 text-slate-500 shrink-0 ml-auto sm:ml-0" />
             </a>
           </div>
         </div>
       </div>
 
       {/* 4. Footer Inspiration & Social Icons */}
-      <div className="neo-box p-8 text-center space-y-6 bg-white dark:bg-slate-900">
+      <div className="neo-box p-6 sm:p-8 text-center space-y-5 sm:space-y-6 bg-white dark:bg-slate-900">
         <div className="space-y-1">
-          <div className="text-2xl sm:text-3xl font-black italic tracking-tight uppercase text-black dark:text-white">
+          <div className="text-xl sm:text-3xl font-black italic tracking-tight uppercase text-black dark:text-white">
             BE THE CHANGE
           </div>
           <p className="text-xs font-mono font-extrabold uppercase text-slate-500">
@@ -238,24 +225,24 @@ export const LoginForm: React.FC = () => {
         </div>
 
         {/* Social Icons */}
-        <div className="flex items-center justify-center gap-3 flex-wrap">
+        <div className="flex items-center justify-center gap-2.5 sm:gap-3 flex-wrap">
           <a
             href="#instagram"
-            className="w-12 h-12 rounded-xl bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600 border-[2.5px] border-black text-white flex items-center justify-center shadow-[3px_3px_0px_0px_#000] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[5px_5px_0px_0px_#000] transition-all font-black text-xs"
+            className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600 border-[2.5px] border-black text-white flex items-center justify-center shadow-[2.5px_2.5px_0px_0px_#000] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[4px_4px_0px_0px_#000] transition-all font-black text-xs"
             title="Instagram"
           >
             IG
           </a>
           <a
             href="#whatsapp"
-            className="w-12 h-12 rounded-xl bg-emerald-500 border-[2.5px] border-black text-white flex items-center justify-center shadow-[3px_3px_0px_0px_#000] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[5px_5px_0px_0px_#000] transition-all font-black text-xs"
+            className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-emerald-500 border-[2.5px] border-black text-white flex items-center justify-center shadow-[2.5px_2.5px_0px_0px_#000] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[4px_4px_0px_0px_#000] transition-all font-black text-xs"
             title="WhatsApp"
           >
             WA
           </a>
           <a
             href="#facebook"
-            className="w-12 h-12 rounded-xl bg-blue-600 border-[2.5px] border-black text-white flex items-center justify-center shadow-[3px_3px_0px_0px_#000] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[5px_5px_0px_0px_#000] transition-all font-black text-xs"
+            className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-blue-600 border-[2.5px] border-black text-white flex items-center justify-center shadow-[2.5px_2.5px_0px_0px_#000] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[4px_4px_0px_0px_#000] transition-all font-black text-xs"
             title="Facebook"
           >
             FB
@@ -264,21 +251,21 @@ export const LoginForm: React.FC = () => {
             href="https://afkar-3374.github.io/"
             target="_blank"
             rel="noopener noreferrer"
-            className="w-12 h-12 rounded-xl bg-sky-600 border-[2.5px] border-black text-white flex items-center justify-center shadow-[3px_3px_0px_0px_#000] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[5px_5px_0px_0px_#000] transition-all font-black text-xs"
+            className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-sky-600 border-[2.5px] border-black text-white flex items-center justify-center shadow-[2.5px_2.5px_0px_0px_#000] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[4px_4px_0px_0px_#000] transition-all font-black text-xs"
             title="GitHub / Website"
           >
             GH
           </a>
           <a
             href="#youtube"
-            className="w-12 h-12 rounded-xl bg-rose-600 border-[2.5px] border-black text-white flex items-center justify-center shadow-[3px_3px_0px_0px_#000] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[5px_5px_0px_0px_#000] transition-all font-black text-xs"
+            className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-rose-600 border-[2.5px] border-black text-white flex items-center justify-center shadow-[2.5px_2.5px_0px_0px_#000] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[4px_4px_0px_0px_#000] transition-all font-black text-xs"
             title="YouTube"
           >
             YT
           </a>
         </div>
 
-        <div className="text-[10px] font-mono font-bold uppercase tracking-widest text-slate-400">
+        <div className="text-[9px] sm:text-[10px] font-mono font-bold uppercase tracking-widest text-slate-400">
           CONNECT WITH US • BETTER LIFE FOUNDATION INDIA • TEAM ELECTROSPARKZZ
         </div>
       </div>
@@ -287,12 +274,6 @@ export const LoginForm: React.FC = () => {
       <RegisterModal
         isOpen={isRegisterOpen}
         onClose={() => setIsRegisterOpen(false)}
-      />
-
-      <SupabaseConfigModal
-        isOpen={isSupabaseOpen}
-        onClose={() => setIsSupabaseOpen(false)}
-        onConfigSaved={() => setDbConnected(isSupabaseConnected())}
       />
 
     </div>
