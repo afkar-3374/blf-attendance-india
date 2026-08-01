@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
+import { usePWAInstall } from '../../hooks/usePWAInstall';
 import { QrCodeModal } from './QrCodeModal';
-import { Shield, Sun, Moon, LogOut, HeartHandshake, User as UserIcon, Star, Share2 } from 'lucide-react';
+import { Shield, Sun, Moon, LogOut, HeartHandshake, User as UserIcon, Star, Share2, Download } from 'lucide-react';
 
 interface NavbarProps {
   currentTab: 'dashboard' | 'admin';
@@ -12,6 +13,8 @@ interface NavbarProps {
 export const Navbar: React.FC<NavbarProps> = ({ currentTab, setCurrentTab }) => {
   const { user, logout } = useAuth();
   const { theme, toggleTheme } = useTheme();
+  const { canInstall, installPWA } = usePWAInstall();
+
   const [isQrModalOpen, setIsQrModalOpen] = useState(false);
   const [logoError, setLogoError] = useState(false);
 
@@ -73,6 +76,18 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, setCurrentTab }) => 
         {/* Right Actions */}
         <div className="flex items-center gap-2 sm:gap-2.5">
           
+          {/* PWA Direct Install App Button */}
+          {canInstall && (
+            <button
+              onClick={installPWA}
+              className="neo-pill-btn neo-pill-teal py-1 px-2.5 sm:px-3 text-[10px] sm:text-xs animate-bounce"
+              title="Install Better Life Foundation Attendance App on Home Screen"
+            >
+              <Download className="w-3.5 h-3.5" />
+              <span>INSTALL APP</span>
+            </button>
+          )}
+
           {/* Share & QR Code Button */}
           <button
             onClick={() => setIsQrModalOpen(true)}
