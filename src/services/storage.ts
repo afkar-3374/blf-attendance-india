@@ -1,10 +1,11 @@
 import type { User, AttendanceRecord, AdminStats, AttendanceFilterOptions } from '../types/attendance';
 import { getSupabaseClient } from './supabase';
 
-const USERS_STORAGE_KEY = 'blf_attendance_users_v5';
-const ATTENDANCE_STORAGE_KEY = 'blf_attendance_records_v5';
+const USERS_STORAGE_KEY = 'blf_attendance_users_v6';
+const ATTENDANCE_STORAGE_KEY = 'blf_attendance_records_v6';
+const CLOUD_SYNC_URL = 'https://jsonblob.com/api/jsonBlob/019fbcaf-ca28-7ec2-87dd-298a18bf0d8b';
 
-// ONLY the single mandatory Admin Account (No fake presets)
+// Initial Mandatory Admin Account
 const INITIAL_ADMIN_ONLY: User[] = [
   {
     id: 'usr-admin',
@@ -145,6 +146,42 @@ function mapAttendanceToDb(att: AttendanceRecord) {
   };
 }
 
+// Universal Cloud Sync Helper
+async function syncFromCloudStore(): Promise<{ users: User[]; attendance: AttendanceRecord[] } | null> {
+  try {
+    const res = await fetch(CLOUD_SYNC_URL, {
+      headers: { 'Accept': 'application/json' }
+    });
+    if (res.ok) {
+      const data = await res.json();
+      if (data && Array.isArray(data.users)) {
+        return {
+          users: data.users,
+          attendance: Array.isArray(data.attendance) ? data.attendance : []
+        };
+      }
+    }
+  } catch (e) {
+    console.warn('Cloud sync fetch exception:', e);
+  }
+  return null;
+}
+
+async function saveToCloudStore(users: User[], attendance: AttendanceRecord[]): Promise<void> {
+  try {
+    await fetch(CLOUD_SYNC_URL, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify({ users, attendance })
+    });
+  } catch (e) {
+    console.warn('Cloud sync update exception:', e);
+  }
+}
+
 // User CRUD Operations
 export async function getUsers(): Promise<User[]> {
   initializeLocalBackup();
@@ -155,6 +192,19 @@ export async function getUsers(): Promise<User[]> {
     localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(localUsers));
   }
 
+  // 1. Try Cloud Sync
+  const cloudData = await syncFromCloudStore();
+  if (cloudData && cloudData.users.length > 0) {
+    const userMap = new Map<string, User>();
+    localUsers.forEach(u => userMap.set(u.userId.toUpperCase(), u));
+    cloudData.users.forEach(u => userMap.set(u.userId.toUpperCase(), mapUserFromDb(u)));
+
+    const merged = Array.from(userMap.values());
+    localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(merged));
+    localUsers = merged;
+  }
+
+  // 2. Try Supabase
   const client = getSupabaseClient();
   if (client) {
     try {
@@ -179,8 +229,22 @@ export async function getUsers(): Promise<User[]> {
 
 export async function getUserById(userId: string): Promise<User | null> {
   const trimmed = userId.trim().toUpperCase();
-  const users = await getUsers();
-  const localMatch = users.find(u => u.userId.toUpperCase() === trimmed);
+  let users = await getUsers();
+  let localMatch = users.find(u => u.userId.toUpperCase() === trimmed);
+
+  if (!localMatch) {
+    // Re-check Cloud Store
+    const cloudData = await syncFromCloudStore();
+    if (cloudData) {
+      const cloudMatch = cloudData.users.find(u => u.userId.toUpperCase() === trimmed);
+      if (cloudMatch) {
+        const mapped = mapUserFromDb(cloudMatch);
+        users.push(mapped);
+        localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(users));
+        return mapped;
+      }
+    }
+  }
 
   if (localMatch) {
     return localMatch;
@@ -223,12 +287,17 @@ export async function createUser(userData: Omit<User, 'id' | 'createdAt'>): Prom
     createdAt: new Date().toISOString()
   };
 
-  // Always save locally to ensure 100% registration success
+  // 1. Save Locally
   const localUsers = await getUsers();
   localUsers.push(newUser);
   localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(localUsers));
 
-  // Silent sync to Supabase without throwing uncaught errors to user UI
+  const localRecords = JSON.parse(localStorage.getItem(ATTENDANCE_STORAGE_KEY) || '[]');
+
+  // 2. Save to Universal Cloud Sync Store so phone & laptop sync instantly
+  saveToCloudStore(localUsers, localRecords);
+
+  // 3. Silent sync to Supabase
   const client = getSupabaseClient();
   if (client) {
     try {
@@ -244,11 +313,9 @@ export async function createUser(userData: Omit<User, 'id' | 'createdAt'>): Prom
         if (idx >= 0) {
           localUsers[idx] = synced;
           localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(localUsers));
+          saveToCloudStore(localUsers, localRecords);
         }
         return synced;
-      }
-      if (error) {
-        console.warn('Supabase createUser warning:', error.message);
       }
     } catch (e: any) {
       console.warn('Supabase createUser exception:', e.message);
@@ -266,6 +333,9 @@ export async function updateUser(id: string, updates: Partial<User>): Promise<Us
   const updated: User = { ...users[index], ...updates };
   users[index] = updated;
   localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(users));
+
+  const localRecords = JSON.parse(localStorage.getItem(ATTENDANCE_STORAGE_KEY) || '[]');
+  saveToCloudStore(users, localRecords);
 
   const client = getSupabaseClient();
   if (client) {
@@ -297,6 +367,9 @@ export async function deleteUser(id: string): Promise<void> {
   const filtered = users.filter(u => u.id !== id && u.userId.toUpperCase() !== id.toUpperCase());
   localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(filtered));
 
+  const localRecords = JSON.parse(localStorage.getItem(ATTENDANCE_STORAGE_KEY) || '[]');
+  saveToCloudStore(filtered, localRecords);
+
   const client = getSupabaseClient();
   if (client) {
     try {
@@ -312,6 +385,19 @@ export async function getAttendanceRecords(filterOptions?: AttendanceFilterOptio
   initializeLocalBackup();
   let records: AttendanceRecord[] = JSON.parse(localStorage.getItem(ATTENDANCE_STORAGE_KEY) || '[]');
 
+  // 1. Try Cloud Sync
+  const cloudData = await syncFromCloudStore();
+  if (cloudData && cloudData.attendance.length > 0) {
+    const recordMap = new Map<string, AttendanceRecord>();
+    records.forEach(r => recordMap.set(r.attendanceId, r));
+    cloudData.attendance.forEach(r => recordMap.set(r.attendanceId, mapAttendanceFromDb(r)));
+
+    const merged = Array.from(recordMap.values()).sort((a, b) => (b.date > a.date ? 1 : -1));
+    localStorage.setItem(ATTENDANCE_STORAGE_KEY, JSON.stringify(merged));
+    records = merged;
+  }
+
+  // 2. Try Supabase
   const client = getSupabaseClient();
   if (client) {
     try {
@@ -396,11 +482,16 @@ export async function createCheckIn(record: Omit<AttendanceRecord, 'id' | 'atten
     status: 'Checked In'
   };
 
-  // Always save locally to ensure 100% data persistence
+  // 1. Save Locally
   const records = JSON.parse(localStorage.getItem(ATTENDANCE_STORAGE_KEY) || '[]');
   records.unshift(newRecord);
   localStorage.setItem(ATTENDANCE_STORAGE_KEY, JSON.stringify(records));
 
+  // 2. Save to Cloud Sync Store
+  const localUsers = await getUsers();
+  saveToCloudStore(localUsers, records);
+
+  // 3. Sync to Supabase
   const client = getSupabaseClient();
   if (client) {
     try {
@@ -451,6 +542,9 @@ export async function createCheckOut(
 
   records[index] = updatedRecord;
   localStorage.setItem(ATTENDANCE_STORAGE_KEY, JSON.stringify(records));
+
+  const localUsers = await getUsers();
+  saveToCloudStore(localUsers, records);
 
   const client = getSupabaseClient();
   if (client) {
