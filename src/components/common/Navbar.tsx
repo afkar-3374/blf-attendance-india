@@ -19,9 +19,9 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, setCurrentTab }) => 
   const [logoError, setLogoError] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-white dark:bg-slate-900 border-b-[3px] border-black">
+    <header className="sticky top-0 z-40 w-full bg-white dark:bg-slate-900 text-black dark:text-white border-b-[3px] border-black transition-colors duration-200">
       
-      {/* Top Black Announcement Marquee Bar */}
+      {/* Top Announcement Marquee Bar */}
       <div className="bg-black text-white py-1.5 overflow-hidden border-b border-black text-[11px] sm:text-xs font-mono font-bold tracking-wider">
         <div className="animate-marquee whitespace-nowrap flex items-center gap-6">
           <span className="flex items-center gap-2 uppercase text-amber-300">
@@ -64,7 +64,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, setCurrentTab }) => 
             </div>
           </div>
           <div>
-            <span className="text-[9px] sm:text-[10px] uppercase font-bold tracking-widest text-slate-500 block leading-tight">
+            <span className="text-[9px] sm:text-[10px] uppercase font-bold tracking-widest text-slate-500 dark:text-slate-400 block leading-tight">
               Better Life Foundation India
             </span>
             <h1 className="font-black text-base sm:text-xl tracking-tight italic text-black dark:text-white uppercase leading-none">
@@ -91,7 +91,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, setCurrentTab }) => 
           {/* Share & QR Code Button */}
           <button
             onClick={() => setIsQrModalOpen(true)}
-            className="neo-pill-btn py-1 px-2.5 sm:px-3 text-[10px] sm:text-xs bg-white text-black"
+            className="neo-pill-btn py-1 px-2.5 sm:px-3 text-[10px] sm:text-xs bg-white text-black dark:bg-slate-800 dark:text-white"
             title="Share Page & Scan QR Code"
           >
             <Share2 className="w-3.5 h-3.5 text-[#3b82f6]" />
@@ -115,7 +115,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, setCurrentTab }) => 
                 onClick={() => setCurrentTab('admin')}
                 className={`px-2.5 sm:px-3 py-1 rounded-full text-[10px] sm:text-xs font-black uppercase transition-all flex items-center gap-1 ${
                   currentTab === 'admin'
-                    ? 'bg-[#3b82f6] text-white'
+                    ? 'bg-[#2563eb] text-white'
                     : 'text-black dark:text-white'
                 }`}
               >
@@ -131,13 +131,13 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, setCurrentTab }) => 
               {user.profilePhoto ? (
                 <img src={user.profilePhoto} alt={user.fullName} className="w-6 h-6 rounded-full border border-black object-cover" />
               ) : (
-                <div className="w-6 h-6 rounded-full bg-[#3b82f6] text-white flex items-center justify-center font-black text-[10px]">
+                <div className="w-6 h-6 rounded-full bg-[#2563eb] text-white flex items-center justify-center font-black text-[10px]">
                   <UserIcon className="w-3.5 h-3.5" />
                 </div>
               )}
               <div className="text-left leading-none">
                 <div className="text-xs font-black text-black dark:text-white">{user.fullName}</div>
-                <div className="text-[9px] font-mono font-bold text-slate-500">{user.userId}</div>
+                <div className="text-[9px] font-mono font-bold text-slate-500 dark:text-slate-400">{user.userId}</div>
               </div>
             </div>
           )}
@@ -145,10 +145,10 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, setCurrentTab }) => 
           {/* Theme Toggle Button */}
           <button
             onClick={toggleTheme}
-            className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border-[2px] border-black bg-white dark:bg-slate-800 shadow-[2px_2px_0px_0px_#000] flex items-center justify-center hover:translate-x-[-1px] hover:translate-y-[-1px] transition-all"
-            title="Toggle theme"
+            className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border-[2px] border-black bg-amber-300 dark:bg-slate-800 text-black dark:text-amber-400 shadow-[2px_2px_0px_0px_#000] flex items-center justify-center hover:translate-x-[-1px] hover:translate-y-[-1px] transition-all"
+            title={`Switch to ${theme === 'dark' ? 'Light' : 'Dark'} Mode`}
           >
-            {theme === 'dark' ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-indigo-600" />}
+            {theme === 'dark' ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-slate-900" />}
           </button>
 
           {/* Logout */}

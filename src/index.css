@@ -6,15 +6,15 @@
     --bg-surface: #ffffff;
     --border-color: #000000;
     --text-primary: #000000;
-    --text-secondary: #4b5563;
+    --text-secondary: #374151;
     --accent-blue: #3b82f6;
     --accent-teal: #10b981;
   }
 
   .dark {
-    --bg-primary: #0f172a;
-    --bg-surface: #1e293b;
-    --border-color: #ffffff;
+    --bg-primary: #090d16;
+    --bg-surface: #111827;
+    --border-color: #38bdf8;
     --text-primary: #ffffff;
     --text-secondary: #94a3b8;
     --accent-blue: #60a5fa;
@@ -26,29 +26,39 @@
     color: var(--text-primary);
     font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     min-height: 100vh;
-    transition: background-color 0.2s ease;
+    transition: background-color 0.2s ease, color 0.2s ease;
   }
 }
 
 /* Neo-Brutalist Design System Utilities */
 .neo-box {
-  background: var(--bg-surface);
+  background-color: #ffffff;
+  color: #000000;
   border: 3px solid #000000;
   box-shadow: 5px 5px 0px 0px #000000;
   border-radius: 1.25rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .dark .neo-box {
+  background-color: #111827;
+  color: #ffffff;
   border-color: #000000;
   box-shadow: 5px 5px 0px 0px #000000;
 }
 
 .neo-box-blue {
-  background-color: #3b82f6;
+  background-color: #2563eb;
   color: #ffffff;
   border: 3px solid #000000;
   box-shadow: 6px 6px 0px 0px #000000;
   border-radius: 1.75rem;
+}
+
+.dark .neo-box-blue {
+  background-color: #1d4ed8;
+  color: #ffffff;
+  border-color: #000000;
 }
 
 .neo-box-mint {
@@ -60,8 +70,9 @@
 }
 
 .dark .neo-box-mint {
-  background-color: #1e293b;
+  background-color: #064e3b;
   color: #ffffff;
+  border-color: #000000;
 }
 
 .neo-pill-btn {
@@ -78,9 +89,16 @@
   transition: all 0.15s ease-in-out;
   cursor: pointer;
   display: inline-flex;
-  items-center: center;
+  align-items: center;
   justify-content: center;
   gap: 0.5rem;
+}
+
+.dark .neo-pill-btn {
+  background-color: #1f2937;
+  color: #ffffff;
+  border-color: #ffffff;
+  box-shadow: 4px 4px 0px 0px #000000;
 }
 
 .neo-pill-btn:hover {
@@ -94,11 +112,21 @@
 }
 
 .neo-pill-primary {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+.dark .neo-pill-primary {
   background-color: #3b82f6;
   color: #ffffff;
 }
 
 .neo-pill-teal {
+  background-color: #059669;
+  color: #ffffff;
+}
+
+.dark .neo-pill-teal {
   background-color: #10b981;
   color: #ffffff;
 }
@@ -115,8 +143,9 @@
 }
 
 .dark .neo-input {
-  background-color: #1e293b;
+  background-color: #1f2937;
   color: #ffffff;
+  border-color: #ffffff;
 }
 
 .neo-input:focus {
@@ -151,7 +180,15 @@
   background: #f1f1f1;
 }
 
+.dark ::-webkit-scrollbar-track {
+  background: #111827;
+}
+
 ::-webkit-scrollbar-thumb {
   background: #000000;
   border-radius: 4px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #374151;
 }
