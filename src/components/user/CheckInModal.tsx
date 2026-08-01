@@ -3,7 +3,7 @@ import type { User, AttendanceRecord } from '../../types/attendance';
 import { createCheckIn } from '../../services/storage';
 import { getCurrentLocationWithAccuracy } from '../../services/location';
 import { getDeviceInfo } from '../../services/device';
-import { MapPin, X, CheckCircle2, AlertCircle, Compass, Target } from 'lucide-react';
+import { MapPin, X, CheckCircle2, Target } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
 interface CheckInModalProps {
