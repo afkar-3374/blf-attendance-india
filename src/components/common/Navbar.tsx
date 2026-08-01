@@ -24,19 +24,17 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, setCurrentTab }) => 
             BLF PROGRAM MANAGER : AKSHAYA <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
           </span>
           <span>★</span>
-          <span className="uppercase text-teal-300">DEVELOPED BY MOHAMMED AFKAR M A</span>
+          <span className="uppercase text-teal-300">UPCOMING: NATIONAL NUTRITIONAL CONCLAVE 2026 (NUTRITIONCONCLAVE.ORG)</span>
           <span>★</span>
-          <span className="uppercase text-sky-300">TEAM ELECTROSPARKZZ</span>
+          <span className="uppercase text-sky-300">DEVELOPED BY MOHAMMED AFKAR M A (ELECTROSPARKZZ)</span>
           <span>★</span>
-          <span className="uppercase">BETTER LIFE FOUNDATION INDIA ATTENDANCE SYSTEM</span>
+          <span className="uppercase">BETTER LIFE FOUNDATION INDIA</span>
           <span>★</span>
           <span className="flex items-center gap-2 uppercase text-amber-300">
             BLF PROGRAM MANAGER : AKSHAYA <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
           </span>
           <span>★</span>
-          <span className="uppercase text-teal-300">DEVELOPED BY MOHAMMED AFKAR M A</span>
-          <span>★</span>
-          <span className="uppercase text-sky-300">TEAM ELECTROSPARKZZ</span>
+          <span className="uppercase text-teal-300">UPCOMING: NATIONAL NUTRITIONAL CONCLAVE 2026 (NUTRITIONCONCLAVE.ORG)</span>
         </div>
       </div>
 

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import { RegisterModal } from './RegisterModal';
-import { UserCheck, UserPlus, AlertCircle, Calendar, ArrowUpRight, HeartHandshake, Sparkles, Award, Code, Users, ExternalLink } from 'lucide-react';
+import { UserCheck, UserPlus, AlertCircle, Calendar, ArrowUpRight, HeartHandshake, Sparkles, Award, Code, Users, ExternalLink, Globe } from 'lucide-react';
 
 export const LoginForm: React.FC = () => {
   const [userIdInput, setUserIdInput] = useState('');
@@ -134,7 +134,7 @@ export const LoginForm: React.FC = () => {
 
         </div>
 
-        {/* Right: Upcoming Event Preview Card */}
+        {/* Right: Upcoming Program Preview Card */}
         <div className="neo-box-mint p-5 sm:p-8 flex flex-col justify-between space-y-5 sm:space-y-6">
           
           <div className="space-y-3 sm:space-y-4">
@@ -148,28 +148,43 @@ export const LoginForm: React.FC = () => {
             </div>
 
             <div className="space-y-1">
-              <h4 className="text-lg sm:text-2xl font-black uppercase text-black leading-tight">
-                UPCOMING EVENT:
+              <h4 className="text-lg sm:text-xl font-black uppercase text-black leading-tight">
+                UPCOMING PROGRAM:
               </h4>
               <h3 className="text-xl sm:text-3xl font-black uppercase text-[#3b82f6] leading-none">
-                HER HEALTH. HER STRENGTH
+                NATIONAL NUTRITIONAL CONCLAVE 2026
               </h3>
             </div>
 
-            <div className="flex items-center gap-2 text-xs font-bold font-mono text-slate-700">
-              <Calendar className="w-4 h-4 text-black" />
-              <span>Wednesday, 4 March 2026</span>
+            <div className="flex flex-col gap-1 text-xs font-bold font-mono text-slate-700">
+              <div className="flex items-center gap-2">
+                <Calendar className="w-4 h-4 text-black" />
+                <span>CONCLAVE 2026 • INDIA</span>
+              </div>
+              <div className="flex items-center gap-2 text-teal-700">
+                <Globe className="w-4 h-4 text-teal-700" />
+                <a
+                  href="https://nutritionconclave.org"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline hover:text-teal-900 font-extrabold"
+                >
+                  nutritionconclave.org
+                </a>
+              </div>
             </div>
           </div>
 
           <div>
-            <button
-              type="button"
-              className="neo-pill-btn bg-white text-black py-2 px-4 sm:px-5 text-xs flex items-center gap-2"
+            <a
+              href="https://nutritionconclave.org"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="neo-pill-btn bg-white text-black py-2.5 px-5 text-xs inline-flex items-center gap-2 hover:bg-slate-100"
             >
-              <span>READ MORE</span>
+              <span>VISIT CONCLAVE WEBSITE</span>
               <ArrowUpRight className="w-4 h-4" />
-            </button>
+            </a>
           </div>
 
         </div>
@@ -257,16 +272,18 @@ export const LoginForm: React.FC = () => {
             GH
           </a>
           <a
-            href="#youtube"
-            className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-rose-600 border-[2.5px] border-black text-white flex items-center justify-center shadow-[2.5px_2.5px_0px_0px_#000] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[4px_4px_0px_0px_#000] transition-all font-black text-xs"
-            title="YouTube"
+            href="https://nutritionconclave.org"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-teal-600 border-[2.5px] border-black text-white flex items-center justify-center shadow-[2.5px_2.5px_0px_0px_#000] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[4px_4px_0px_0px_#000] transition-all font-black text-xs"
+            title="National Nutritional Conclave 2026"
           >
-            YT
+            NC
           </a>
         </div>
 
         <div className="text-[9px] sm:text-[10px] font-mono font-bold uppercase tracking-widest text-slate-400">
-          CONNECT WITH US • BETTER LIFE FOUNDATION INDIA • TEAM ELECTROSPARKZZ
+          CONNECT WITH US • BETTER LIFE FOUNDATION INDIA • NUTRITIONCONCLAVE.ORG
         </div>
       </div>
 
